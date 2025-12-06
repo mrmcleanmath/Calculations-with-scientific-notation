@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scientific Notation Practice – Created by Mr. McLean Math</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #11182a;
+      --panel: #141b33;
+      --panel-soft: #1c2440;
+      --accent: #4fc3f7;
+      --accent-soft: #263b5a;
+      --accent-strong: #03a9f4;
+      --text: #f5f7ff;
+      --text-soft: #c3c8e6;
+      --danger: #ef5350;
+      --success: #66bb6a;
+      --border: #2c3558;
+    }
+
+    body.high-contrast {
+      --bg: #000000;
+      --bg-alt: #000000;
+      --panel: #000000;
+      --panel-soft: #000000;
+      --accent: #ffffff;
+      --accent-soft: #222222;
+      --accent-strong: #ffffff;
+      --text: #ffffff;
+      --text-soft: #dddddd;
+      --border: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2a4a 0, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      background: rgba(0,0,0,0.12);
+    }
+
+    .panel {
+      background: linear-gradient(135deg, var(--panel) 0, var(--panel-soft) 100%);
+      border-radius: 14px;
+      padding: 14px 14px 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      margin-bottom: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-button {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      color: var(--text-soft);
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-button.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #021018;
+      font-weight: 600;
+    }
+
+    .pill-button span.emoji {
+      font-size: 1rem;
+    }
+
+    .difficulty-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .difficulty-row label {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-right: 2px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    select, input[type="number"], input[type="text"] {
+      background: #050814;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      min-width: 60px;
+    }
+
+    select:focus,
+    input[type="number"]:focus,
+    input[type="text"]:focus {
+      outline: 1px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+    }
+
+    .toggle input {
+      margin: 0;
+    }
+
+    .timer-display {
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .question-area {
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      background: rgba(0,0,0,0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      white-space: normal;
+      overflow-x: visible;
+    }
+
+    .inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .inputs-row label {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .inputs-row .inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .inputs-row input[type="number"],
+    .inputs-row input[type="text"] {
+      padding: 6px 8px;
+      font-size: 0.9rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button.primary,
+    button.secondary,
+    button.ghost,
+    button.small {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: #021018;
+      font-weight: 600;
+    }
+
+    button.secondary {
+      background: rgba(255,255,255,0.04);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+    }
+
+    button.small {
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      background: rgba(0,0,0,0.4);
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .feedback-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      min-height: 24px;
+    }
+
+    .feedback-message {
+      font-weight: 600;
+    }
+
+    .feedback-correct {
+      color: var(--success);
+    }
+
+    .feedback-wrong {
+      color: var(--danger);
+    }
+
+    .steps {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 8px 10px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .stats-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .stats-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .summary-panel {
+      margin-top: 6px;
+      font-size: 0.85rem;
+    }
+
+    .summary-toggle {
+      cursor: pointer;
+      color: var(--accent-strong);
+      text-decoration: underline;
+      font-size: 0.85rem;
+    }
+
+    .summary-list {
+      margin-top: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      padding: 8px 10px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .summary-item {
+      margin-bottom: 6px;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+      padding-bottom: 4px;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-item code {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      background: rgba(0,0,0,0.3);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .worksheet-panel {
+      margin-top: 12px;
+    }
+
+    .worksheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .worksheet-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      align-items: center;
+    }
+
+    .worksheet-output {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      background: rgba(0,0,0,0.25);
+      max-height: 350px;
+      overflow: auto;
+      font-size: 0.85rem;
+    }
+
+    .worksheet-row {
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+
+    .worksheet-row:last-child {
+      border-bottom: none;
+    }
+
+    .worksheet-q {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    .worksheet-a {
+      margin-top: 2px;
+      color: var(--text-soft);
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    /* Fraction layout */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 3px;
+    }
+
+    .frac .num,
+    .frac .den {
+      padding: 0 4px;
+    }
+
+    .frac .bar {
+      border-top: 1.5px solid var(--text);
+      width: 100%;
+      margin: 1px 0;
+    }
+
+    /* Dev test panel */
+    .dev-panel {
+      margin-top: 16px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      background: rgba(0,0,0,0.25);
+      font-size: 0.8rem;
+    }
+
+    .dev-panel h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .dev-test {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 3px 0;
+    }
+
+    .dev-test:last-child {
+      border-bottom: none;
+    }
+
+    .dev-test span.name {
+      flex: 1;
+    }
+
+    .dev-test span.status-pass {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .dev-test span.status-fail {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .worksheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app" aria-live="polite">
+  <div class="top-bar">
+    <div>
+      <h1>Scientific Notation Practice</h1>
+      <p class="subtitle">Calculate in scientific notation or solve for x. Designed for classroom projector and individual practice.</p>
+    </div>
+    <div class="badge-row">
+      <div class="badge">Mode: Scientific notation &amp; solve for x</div>
+      <div class="badge">Created by Mr. McLean Math</div>
+    </div>
+  </div>
+
+  <div class="panel" aria-label="Controls and settings">
+    <div class="panel-header">
+      <div class="mode-switch" aria-label="Mode selection">
+        <button class="pill-button active" data-mode="calculate" id="mode-calc">
+          <span class="emoji">🧮</span><span>Calculate in scientific notation</span>
+        </button>
+        <button class="pill-button" data-mode="solveX" id="mode-solve">
+          <span class="emoji">❓</span><span>Solve for x</span>
+        </button>
+      </div>
+      <div class="controls-row">
+        <label class="toggle">
+          <input type="checkbox" id="high-contrast-toggle">
+          <span>High contrast</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="sound-toggle" checked>
+          <span>Sound</span>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;">
+          Timer:
+          <select id="timer-select">
+            <option value="off" selected>Off</option>
+            <option value="30">30 s</option>
+            <option value="60">60 s</option>
+            <option value="90">90 s</option>
+            <option value="120">120 s</option>
+          </select>
+        </label>
+        <span class="timer-display" id="timer-display">--</span>
+      </div>
+    </div>
+
+    <div class="difficulty-row">
+      <label>Difficulty:</label>
+      <button class="pill-button active" data-diff="easy"><span class="emoji">🟢</span><span>Easy</span></button>
+      <button class="pill-button" data-diff="medium"><span class="emoji">🟡</span><span>Medium</span></button>
+      <button class="pill-button" data-diff="hard"><span class="emoji">🔴</span><span>Hard</span></button>
+      <button class="pill-button" data-diff="random"><span class="emoji">🎲</span><span>Random</span></button>
+    </div>
+
+    <div class="question-area" aria-label="Question area">
+      <div class="question-text" id="question-text">Loading first problem…</div>
+      <div class="inputs-row" id="inputs-calc">
+        <span>Answer in the form <code>a · 10<sup>n</sup></code>:</span>
+        <div class="inline">
+          <label>Coefficient a:
+            <input type="number" step="0.1" id="input-a">
+          </label>
+        </div>
+        <div class="inline">
+          <label>Exponent n:
+            <input type="number" step="1" id="input-n">
+          </label>
+        </div>
+      </div>
+
+      <div class="inputs-row" id="inputs-solve" style="display:none;">
+        <label>Value of x:
+          <input type="number" step="0.1" id="input-x">
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button class="primary" id="btn-check">Check</button>
+        <button class="secondary" id="btn-next" disabled>Next</button>
+        <button class="ghost" id="btn-clear">Clear</button>
+        <button class="ghost" id="btn-show-steps" disabled>Show steps</button>
+      </div>
+
+      <div class="feedback-row">
+        <div id="feedback" class="feedback-message" aria-live="polite"></div>
+      </div>
+      <div id="steps" class="steps" style="display:none;"></div>
+    </div>
+
+    <div class="stats-panel" aria-label="Session statistics">
+      <div class="stats-item">
+        <strong id="stat-score">0</strong>
+        Score
+      </div>
+      <div class="stats-item">
+        <strong id="stat-correct">0 / 0</strong>
+        Correct / Total
+      </div>
+      <div class="stats-item">
+        <strong id="stat-accuracy">0%</strong>
+        Accuracy
+      </div>
+      <div class="stats-item">
+        <strong id="stat-streak">0</strong>
+        Current streak
+      </div>
+      <div class="stats-item">
+        <strong id="stat-best-streak">0</strong>
+        Best streak
+      </div>
+    </div>
+
+    <div class="summary-panel">
+      <span class="summary-toggle" id="summary-toggle">Show incorrect questions</span>
+      <div class="summary-list" id="summary-list" style="display:none;"></div>
+    </div>
+  </div>
+
+  <div class="panel worksheet-panel" aria-label="Worksheet mode">
+    <div class="worksheet-header">
+      <div>
+        <strong>Worksheet mode</strong>
+        <div style="font-size:0.8rem;color:var(--text-soft);">Generate printable sets for classwork or homework. Game score does not change here.</div>
+      </div>
+      <div class="worksheet-controls">
+        <label>Mode:
+          <select id="ws-mode">
+            <option value="calculate">Calculate</option>
+            <option value="solveX">Solve for x</option>
+          </select>
+        </label>
+        <label>Difficulty:
+          <select id="ws-diff">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="random">Random</option>
+          </select>
+        </label>
+        <label>Number of questions:
+          <select id="ws-count">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </label>
+        <button class="small" id="btn-generate-ws">Generate</button>
+        <button class="small" id="btn-ws-show-all">Reveal all</button>
+        <button class="small" id="btn-ws-hide-all">Hide all</button>
+      </div>
+    </div>
+    <div class="worksheet-output" id="worksheet-output">
+      <div style="font-size:0.85rem;color:var(--text-soft);">
+        Choose mode, difficulty, and how many questions you want, then click <strong>Generate</strong>. Answers can be revealed one by one or all at once.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Created by Mr. McLean Math. Keyboard: Enter = submit (and then next on correct), Esc = clear. Thousands use spaces, no commas.
+  </div>
+
+  <div class="dev-panel" id="dev-panel" style="display:none;">
+    <h3>Developer tests (?dev=1)</h3>
+    <div id="dev-tests"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  // ---------- Utility helpers ----------
+
+  function formatIntWithSpaces(n) {
+    const sign = n < 0 ? "-" : "";
+    const s = Math.abs(Math.trunc(n)).toString();
+    return sign + s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function formatCoeff(coeff) {
+    let s = coeff.toFixed(2);
+    s = s.replace(/\.?0+$/, "");
+    return s;
+  }
+
+  function formatSN(coeff, exp) {
+    return formatCoeff(coeff) + " * 10^" + exp;
+  }
+
+  function formatSNHtml(coeff, exp) {
+    return formatCoeff(coeff) + " · 10<sup>" + exp + "</sup>";
+  }
+
+  function normalizeSN(coeff, exp) {
+    if (coeff === 0) return { coeff: 0, exp: 0 };
+    while (Math.abs(coeff) >= 10) {
+      coeff /= 10;
+      exp += 1;
+    }
+    while (Math.abs(coeff) < 1) {
+      coeff *= 10;
+      exp -= 1;
+    }
+    coeff = parseFloat(coeff.toFixed(4));
+    return { coeff, exp };
+  }
+
+  function multiplySN(a, b) {
+    return normalizeSN(a.coeff * b.coeff, a.exp + b.exp);
+  }
+
+  function divideSN(a, b) {
+    return normalizeSN(a.coeff / b.coeff, a.exp - b.exp);
+  }
+
+  function randChoice(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function randInt(min, maxInclusive) {
+    return Math.floor(Math.random() * (maxInclusive - min + 1)) + min;
+  }
+
+  function approxEqual(a, b, tol) {
+    return Math.abs(a - b) <= tol;
+  }
+
+  function getQueryParam(name) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  }
+
+  // ---------- Problem generation ----------
+
+  const coeffInts = [2,3,4,5,6,7,8,9];
+  const coeffNice = [1.2,1.5,2.5,3.6,7.5];
+
+  function randomSNForDifficulty(diff) {
+    let coeff, exp;
+    if (diff === "easy") {
+      coeff = randChoice(coeffInts);
+      exp = randInt(0, 6);
+    } else if (diff === "medium") {
+      coeff = Math.random() < 0.5 ? randChoice(coeffInts) : randChoice(coeffNice);
+      exp = randInt(-5, 7);
+    } else {
+      coeff = Math.random() < 0.5 ? randChoice(coeffInts) : randChoice(coeffNice);
+      exp = randInt(-9, 9);
+    }
+    return normalizeSN(coeff, exp);
+  }
+
+  function buildCalcProblem(diff) {
+    let structure;
+    if (diff === "easy") {
+      structure = randChoice(["mul2", "div2"]);
+    } else if (diff === "medium") {
+      structure = randChoice(["mul2", "div2", "mul3", "div3"]);
+    } else {
+      structure = randChoice(["mul3", "div3", "mix"]);
+    }
+
+    let terms = [];
+    let plainText = "";
+    let htmlText = "";
+    let answer;
+    let stepsLines = [];
+
+    function randomTermEasy() {
+      const c = randChoice(coeffInts);
+      const e = randInt(0, diff === "easy" ? 6 : 8);
+      return { coeff: c, exp: e };
+    }
+
+    function randomTermMediumOrHard() {
+      const useNice = Math.random() < 0.4;
+      const c = useNice ? randChoice(coeffNice.concat(coeffInts)) : randChoice(coeffInts);
+      const expRange = diff === "medium" ? [-5, 7] : [-9, 9];
+      const e = randInt(expRange[0], expRange[1]);
+      return { coeff: c, exp: e };
+    }
+
+    function randomTerm() {
+      if (diff === "easy") return randomTermEasy();
+      return randomTermMediumOrHard();
+    }
+
+    function termToPlain(t) {
+      return formatCoeff(t.coeff) + " * 10^" + t.exp;
+    }
+
+    function termToHtml(t) {
+      return formatCoeff(t.coeff) + " · 10<sup>" + t.exp + "</sup>";
+    }
+
+    let done = false;
+    let guard = 0;
+    while (!done && guard < 50) {
+      guard++;
+      terms = [];
+      stepsLines = [];
+      let resultSN;
+
+      if (structure === "mul2") {
+        const t1 = randomTerm();
+        const t2 = randomTerm();
+        terms = [t1, t2];
+        resultSN = multiplySN(t1, t2);
+        stepsLines.push("Multiply the coefficients: " +
+          formatCoeff(t1.coeff) + " · " + formatCoeff(t2.coeff) +
+          " = " + formatCoeff(t1.coeff * t2.coeff) + ".");
+        stepsLines.push("Add the exponents: " + t1.exp + " + " + t2.exp +
+          " = " + (t1.exp + t2.exp) + ".");
+      } else if (structure === "div2") {
+        const t2 = randomTerm();
+        const q = randChoice([1,2,3,4,5,6,7,8,9]);
+        const t1 = { coeff: t2.coeff * q, exp: t2.exp + randInt(0, 4) };
+        terms = [t1, t2];
+        resultSN = divideSN(t1, t2);
+        stepsLines.push("Divide the coefficients: " +
+          formatCoeff(t1.coeff) + " ÷ " + formatCoeff(t2.coeff) +
+          " = " + formatCoeff(t1.coeff / t2.coeff) + ".");
+        stepsLines.push("Subtract the exponents: " + t1.exp + " − " + t2.exp +
+          " = " + (t1.exp - t2.exp) + ".");
+      } else if (structure === "mul3") {
+        const t1 = randomTerm();
+        const t2 = randomTerm();
+        const t3 = randomTerm();
+        terms = [t1, t2, t3];
+        const temp = multiplySN(t1, t2);
+        resultSN = multiplySN(temp, t3);
+        stepsLines.push("Multiply the coefficients: " +
+          formatCoeff(t1.coeff) + " · " + formatCoeff(t2.coeff) + " · " + formatCoeff(t3.coeff) + ".");
+        stepsLines.push("Add the exponents: " + t1.exp + " + " + t2.exp + " + " + t3.exp + ".");
+      } else if (structure === "div3") {
+        const t2 = randomTerm();
+        const t3 = randomTerm();
+        const base = randomTerm();
+        const numSN = multiplySN(base, randomSNForDifficulty(diff));
+        const denSN = multiplySN(t2, t3);
+        const t1 = { coeff: numSN.coeff, exp: numSN.exp };
+        terms = [t1, t2, t3];
+        resultSN = divideSN(t1, { coeff: denSN.coeff, exp: denSN.exp });
+        stepsLines.push("First multiply the terms in the denominator, then divide the numerator by this result.");
+      } else if (structure === "mix") {
+        const t1 = randomTerm();
+        const t2 = randomTerm();
+        const t3 = randomTerm();
+        terms = [t1, t2, t3];
+        const topSN = multiplySN(t1, t2);
+        resultSN = divideSN(topSN, t3);
+        stepsLines.push("Multiply the two terms in the numerator, then divide by the denominator term.");
+      }
+
+      if (!resultSN) continue;
+
+      const absExp = Math.abs(resultSN.exp);
+      const absCoeff = Math.abs(resultSN.coeff);
+      if (absExp > 12 || absCoeff >= 10 || absCoeff < 1) continue;
+
+      answer = resultSN;
+      done = true;
+    }
+
+    if (!done) {
+      answer = { coeff: 1, exp: 0 };
+      plainText = "1 * 10^0";
+      htmlText = "1 · 10<sup>0</sup>";
+    } else {
+      if (structure === "mul2" || structure === "mul3") {
+        plainText = terms.map(termToPlain).join(" * ");
+        htmlText = terms.map(termToHtml).join(" · ");
+      } else if (structure === "div2") {
+        plainText = "(" + termToPlain(terms[0]) + ") / (" + termToPlain(terms[1]) + ")";
+        htmlText = "<span class=\"frac\"><span class=\"num\">" +
+          termToHtml(terms[0]) +
+          "</span><span class=\"bar\"></span><span class=\"den\">" +
+          termToHtml(terms[1]) +
+          "</span></span>";
+      } else if (structure === "div3") {
+        const denPlain = termToPlain(terms[1]) + " * " + termToPlain(terms[2]);
+        const denHtml = termToHtml(terms[1]) + " · " + termToHtml(terms[2]);
+        plainText = "(" + termToPlain(terms[0]) + ") / (" + denPlain + ")";
+        htmlText = "<span class=\"frac\"><span class=\"num\">" +
+          termToHtml(terms[0]) +
+          "</span><span class=\"bar\"></span><span class=\"den\">" +
+          denHtml +
+          "</span></span>";
+      } else if (structure === "mix") {
+        const numPlain = termToPlain(terms[0]) + " * " + termToPlain(terms[1]);
+        const numHtml = termToHtml(terms[0]) + " · " + termToHtml(terms[1]);
+        plainText = "(" + numPlain + ") / (" + termToPlain(terms[2]) + ")";
+        htmlText = "<span class=\"frac\"><span class=\"num\">" +
+          numHtml +
+          "</span><span class=\"bar\"></span><span class=\"den\">" +
+          termToHtml(terms[2]) +
+          "</span></span>";
+      }
+    }
+
+    stepsLines.push("Write the final answer in scientific notation: " +
+      formatSNHtml(answer.coeff, answer.exp) + ".");
+
+    return {
+      mode: "calculate",
+      difficulty: diff,
+      questionText: plainText,
+      questionHtml: htmlText,
+      answer: answer,
+      stepsHtml: stepsLines.map(line => "<div>" + line + "</div>").join(""),
+      kind: "sn"
+    };
+  }
+
+  function buildSolveXProblem(diff) {
+    const pattern = randChoice(["coeff-num", "coeff-num2", "exp-num", "exp-den"]);
+
+    let xValue;
+    let leftTerm1, leftTerm2;
+    let rightSN;
+    let stepsLines = [];
+
+    const coeffBase = coeffInts.concat(coeffNice);
+
+    function chooseExponentRange() {
+      if (diff === "easy") return [0, 6];
+      if (diff === "medium") return [-4, 7];
+      return [-9, 9];
+    }
+
+    const [emin, emax] = chooseExponentRange();
+
+    if (pattern === "coeff-num") {
+      xValue = randChoice([1,2,3,4,5,6,7,8,9]);
+      const c2 = randChoice(coeffBase);
+      const a = randInt(emin, emax);
+      const b = randInt(emin, emax);
+      leftTerm1 = { coeff: xValue, exp: a };
+      leftTerm2 = { coeff: c2, exp: b };
+      const leftSN = multiplySN(leftTerm1, leftTerm2);
+      rightSN = leftSN;
+      stepsLines.push("Multiply x and " + formatCoeff(c2) +
+        ", and add the exponents " + a + " and " + b + ".");
+      stepsLines.push("The right-hand side is already simplified: " + formatSNHtml(rightSN.coeff, rightSN.exp) + ".");
+      stepsLines.push("Solve for x by dividing the coefficient on the right by " + formatCoeff(c2) + ".");
+    } else if (pattern === "coeff-num2") {
+      xValue = randChoice([1,2,3,4,5,6,7,8,9]);
+      const c1 = randChoice(coeffBase);
+      const a = randInt(emin, emax);
+      const b = randInt(emin, emax);
+      leftTerm1 = { coeff: c1, exp: a };
+      leftTerm2 = { coeff: xValue, exp: b };
+      const leftSN = multiplySN(leftTerm1, leftTerm2);
+      rightSN = leftSN;
+      stepsLines.push("Multiply " + formatCoeff(c1) + " and x, and add the exponents " + a + " and " + b + ".");
+      stepsLines.push("The answer on the right is " + formatSNHtml(rightSN.coeff, rightSN.exp) + ".");
+      stepsLines.push("Solve for x by dividing the coefficient on the right by " + formatCoeff(c1) + ".");
+    } else if (pattern === "exp-num") {
+      const c1 = randChoice(coeffBase);
+      const c2 = randChoice(coeffBase);
+      const b = randInt(emin, emax);
+      xValue = randInt(emin, emax);
+      leftTerm1 = { coeff: c1, exp: xValue };
+      leftTerm2 = { coeff: c2, exp: b };
+      const leftSN = divideSN(leftTerm1, leftTerm2);
+      rightSN = leftSN;
+      stepsLines.push("Divide the coefficients " + formatCoeff(c1) + " and " + formatCoeff(c2) + ".");
+      stepsLines.push("Subtract the exponents: x − " + b + ".");
+      stepsLines.push("Match this to the exponent on the right-hand side, " + rightSN.exp + ", to find x.");
+    } else if (pattern === "exp-den") {
+      const c1 = randChoice(coeffBase);
+      const c2 = randChoice(coeffBase);
+      const a = randInt(emin, emax);
+      xValue = randInt(emin, emax);
+      leftTerm1 = { coeff: c1, exp: a };
+      leftTerm2 = { coeff: c2, exp: xValue };
+      const leftSN = divideSN(leftTerm1, leftTerm2);
+      rightSN = leftSN;
+      stepsLines.push("Divide the coefficients " + formatCoeff(c1) + " and " + formatCoeff(c2) + ".");
+      stepsLines.push("Subtract the exponents: " + a + " − x.");
+      stepsLines.push("Set this equal to the exponent on the right-hand side, " + rightSN.exp + ", and solve for x.");
+    }
+
+    function termHtmlCoeffExp(c, e) {
+      return formatCoeff(c) + " · 10<sup>" + e + "</sup>";
+    }
+
+    let plainText = "";
+    let htmlText = "";
+
+    if (pattern === "coeff-num") {
+      plainText = "x * 10^" + leftTerm1.exp + " * " +
+        formatCoeff(leftTerm2.coeff) + " * 10^" + leftTerm2.exp +
+        " = " + formatSN(rightSN.coeff, rightSN.exp);
+      htmlText = "x · 10<sup>" + leftTerm1.exp + "</sup> · " +
+        termHtmlCoeffExp(leftTerm2.coeff, leftTerm2.exp) +
+        " = " + formatSNHtml(rightSN.coeff, rightSN.exp);
+    } else if (pattern === "coeff-num2") {
+      plainText = formatCoeff(leftTerm1.coeff) + " * 10^" + leftTerm1.exp +
+        " * x * 10^" + leftTerm2.exp +
+        " = " + formatSN(rightSN.coeff, rightSN.exp);
+      htmlText = termHtmlCoeffExp(leftTerm1.coeff, leftTerm1.exp) +
+        " · x · 10<sup>" + leftTerm2.exp + "</sup>" +
+        " = " + formatSNHtml(rightSN.coeff, rightSN.exp);
+    } else if (pattern === "exp-num") {
+      plainText = "(" + formatCoeff(leftTerm1.coeff) + " * 10^x) / (" +
+        formatCoeff(leftTerm2.coeff) + " * 10^" + leftTerm2.exp + ")" +
+        " = " + formatSN(rightSN.coeff, rightSN.exp);
+      htmlText = "<span class=\"frac\"><span class=\"num\">" +
+        formatCoeff(leftTerm1.coeff) + " · 10<sup>x</sup>" +
+        "</span><span class=\"bar\"></span><span class=\"den\">" +
+        formatCoeff(leftTerm2.coeff) + " · 10<sup>" + leftTerm2.exp + "</sup>" +
+        "</span></span>" +
+        " = " + formatSNHtml(rightSN.coeff, rightSN.exp);
+    } else if (pattern === "exp-den") {
+      plainText = "(" + formatCoeff(leftTerm1.coeff) + " * 10^" + leftTerm1.exp + ") / (" +
+        formatCoeff(leftTerm2.coeff) + " * 10^x)" +
+        " = " + formatSN(rightSN.coeff, rightSN.exp);
+      htmlText = "<span class=\"frac\"><span class=\"num\">" +
+        termHtmlCoeffExp(leftTerm1.coeff, leftTerm1.exp) +
+        "</span><span class=\"bar\"></span><span class=\"den\">" +
+        formatCoeff(leftTerm2.coeff) + " · 10<sup>x</sup>" +
+        "</span></span>" +
+        " = " + formatSNHtml(rightSN.coeff, rightSN.exp);
+    }
+
+    stepsLines.push("The value of x is " + formatCoeff(xValue) + ".");
+
+    return {
+      mode: "solveX",
+      difficulty: diff,
+      questionText: plainText,
+      questionHtml: htmlText,
+      answer: xValue,
+      stepsHtml: stepsLines.map(line => "<div>" + line + "</div>").join(""),
+      kind: "x"
+    };
+  }
+
+  function buildProblem(mode, difficulty) {
+    const diff = difficulty === "random"
+      ? randChoice(["easy","medium","hard"])
+      : difficulty;
+    if (mode === "calculate") {
+      return buildCalcProblem(diff);
+    }
+    return buildSolveXProblem(diff);
+  }
+
+  // ---------- Sound ----------
+
+  let audioEnabled = true;
+  let audioCtx = null;
+
+  function playBeep(type) {
+    if (!audioEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = type === "correct" ? 880 : 220;
+      gain.gain.value = 0.15;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // ---------- State ----------
+
+  const state = {
+    mode: "calculate",
+    difficulty: "easy",
+    problem: null,
+    awaitingNext: false,
+    stats: {
+      total: 0,
+      correct: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      incorrectItems: []
+    },
+    timer: {
+      length: 0,
+      remaining: 0,
+      id: null
+    }
+  };
+
+  // ---------- DOM refs ----------
+
+  const bodyEl = document.body;
+  const modeButtons = {
+    calculate: document.getElementById("mode-calc"),
+    solveX: document.getElementById("mode-solve")
+  };
+  const diffButtons = Array.from(document.querySelectorAll(".difficulty-row .pill-button"));
+
+  const questionTextEl = document.getElementById("question-text");
+  const inputsCalcRow = document.getElementById("inputs-calc");
+  const inputsSolveRow = document.getElementById("inputs-solve");
+  const inputA = document.getElementById("input-a");
+  const inputN = document.getElementById("input-n");
+  const inputX = document.getElementById("input-x");
+
+  const btnCheck = document.getElementById("btn-check");
+  const btnNext = document.getElementById("btn-next");
+  const btnClear = document.getElementById("btn-clear");
+  const btnShowSteps = document.getElementById("btn-show-steps");
+  const feedbackEl = document.getElementById("feedback");
+  const stepsEl = document.getElementById("steps");
+
+  const statScoreEl = document.getElementById("stat-score");
+  const statCorrectEl = document.getElementById("stat-correct");
+  const statAccuracyEl = document.getElementById("stat-accuracy");
+  const statStreakEl = document.getElementById("stat-streak");
+  const statBestStreakEl = document.getElementById("stat-best-streak");
+
+  const timerSelect = document.getElementById("timer-select");
+  const timerDisplay = document.getElementById("timer-display");
+  const soundToggle = document.getElementById("sound-toggle");
+  const hcToggle = document.getElementById("high-contrast-toggle");
+
+  const summaryToggle = document.getElementById("summary-toggle");
+  const summaryList = document.getElementById("summary-list");
+
+  const wsMode = document.getElementById("ws-mode");
+  const wsDiff = document.getElementById("ws-diff");
+  const wsCount = document.getElementById("ws-count");
+  const btnGenerateWs = document.getElementById("btn-generate-ws");
+  const btnWsShowAll = document.getElementById("btn-ws-show-all");
+  const btnWsHideAll = document.getElementById("btn-ws-hide-all");
+  const worksheetOutput = document.getElementById("worksheet-output");
+
+  const devPanel = document.getElementById("dev-panel");
+  const devTestsEl = document.getElementById("dev-tests");
+
+  // ---------- Timer ----------
+
+  function clearTimer() {
+    if (state.timer.id !== null) {
+      clearInterval(state.timer.id);
+      state.timer.id = null;
+    }
+    state.timer.remaining = 0;
+    timerDisplay.textContent = state.timer.length ? state.timer.length.toString() : "--";
+  }
+
+  function startTimer() {
+    clearTimer();
+    const val = timerSelect.value;
+    if (val === "off") {
+      state.timer.length = 0;
+      timerDisplay.textContent = "--";
+      return;
+    }
+    state.timer.length = parseInt(val, 10);
+    state.timer.remaining = state.timer.length;
+    timerDisplay.textContent = state.timer.remaining.toString();
+    state.timer.id = setInterval(() => {
+      state.timer.remaining -= 1;
+      if (state.timer.remaining <= 0) {
+        clearInterval(state.timer.id);
+        state.timer.id = null;
+        timerDisplay.textContent = "0";
+        handleTimeUp();
+      } else {
+        timerDisplay.textContent = state.timer.remaining.toString();
+      }
+    }, 1000);
+  }
+
+  function handleTimeUp() {
+    if (state.awaitingNext) return;
+    feedbackEl.textContent = "Time is up. The question will be counted as incorrect.";
+    feedbackEl.className = "feedback-message feedback-wrong";
+    btnCheck.disabled = true;
+    btnNext.disabled = false;
+    btnShowSteps.disabled = false;
+    recordResult(false, "(timeout)");
+  }
+
+  // ---------- Rendering & stats ----------
+
+  function updateModeUI() {
+    modeButtons.calculate.classList.toggle("active", state.mode === "calculate");
+    modeButtons.solveX.classList.toggle("active", state.mode === "solveX");
+    if (state.mode === "calculate") {
+      inputsCalcRow.style.display = "";
+      inputsSolveRow.style.display = "none";
+    } else {
+      inputsCalcRow.style.display = "none";
+      inputsSolveRow.style.display = "";
+    }
+  }
+
+  function setDifficulty(diff) {
+    state.difficulty = diff;
+    diffButtons.forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-diff") === diff);
+    });
+  }
+
+  function resetInputs() {
+    inputA.value = "";
+    inputN.value = "";
+    inputX.value = "";
+  }
+
+  function renderStats() {
+    const s = state.stats;
+    statScoreEl.textContent = s.score.toString();
+    statCorrectEl.textContent = s.correct + " / " + s.total;
+    const acc = s.total === 0 ? 0 : Math.round((s.correct / s.total) * 100);
+    statAccuracyEl.textContent = acc + "%";
+    statStreakEl.textContent = s.streak.toString();
+    statBestStreakEl.textContent = s.bestStreak.toString();
+  }
+
+  function renderSummaryList() {
+    if (state.stats.incorrectItems.length === 0) {
+      summaryList.innerHTML = "<div>No incorrect questions yet.</div>";
+      return;
+    }
+    summaryList.innerHTML = state.stats.incorrectItems.map(item => {
+      return "<div class='summary-item'>" +
+        "<div><strong>Q:</strong> <code>" + item.question + "</code></div>" +
+        "<div><strong>Your answer:</strong> <code>" + item.yourAnswer + "</code></div>" +
+        "<div><strong>Correct:</strong> <code>" + item.correctAnswer + "</code></div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function recordResult(isCorrect, yourAnswerText) {
+    const s = state.stats;
+    s.total += 1;
+    if (isCorrect) {
+      s.correct += 1;
+      s.streak += 1;
+      if (s.streak > s.bestStreak) s.bestStreak = s.streak;
+      s.score += 10;
+      if (s.streak > 0 && s.streak % 5 === 0) {
+        s.score += 5;
+      }
+    } else {
+      s.streak = 0;
+      const item = {
+        question: state.problem.questionText,
+        yourAnswer: yourAnswerText,
+        correctAnswer: state.problem.kind === "sn"
+          ? formatSN(state.problem.answer.coeff, state.problem.answer.exp)
+          : formatCoeff(state.problem.answer)
+      };
+      s.incorrectItems.unshift(item);
+      if (s.incorrectItems.length > 40) s.incorrectItems.pop();
+    }
+    renderStats();
+    renderSummaryList();
+  }
+
+  function showNewProblem() {
+    clearTimer();
+    resetInputs();
+    stepsEl.style.display = "none";
+    btnShowSteps.disabled = true;
+    feedbackEl.textContent = "";
+    feedbackEl.className = "feedback-message";
+    btnCheck.disabled = false;
+    btnNext.disabled = true;
+    state.awaitingNext = false;
+
+    state.problem = buildProblem(state.mode, state.difficulty);
+    questionTextEl.innerHTML = state.problem.questionHtml || state.problem.questionText;
+
+    if (timerSelect.value !== "off") {
+      startTimer();
+    } else {
+      clearTimer();
+    }
+
+    if (state.mode === "calculate") {
+      inputA.focus();
+    } else {
+      inputX.focus();
+    }
+  }
+
+  // ---------- Answer checking ----------
+
+  function checkAnswer() {
+    if (!state.problem || state.awaitingNext) return;
+    clearTimer();
+
+    let isCorrect = false;
+    let yourAnswerText = "";
+
+    if (state.problem.kind === "sn") {
+      const a = parseFloat(inputA.value);
+      const n = parseInt(inputN.value, 10);
+      if (isNaN(a) || isNaN(n)) {
+        feedbackEl.textContent = "Please enter both the coefficient a and the exponent n.";
+        feedbackEl.className = "feedback-message feedback-wrong";
+        startTimer();
+        return;
+      }
+      const given = normalizeSN(a, n);
+      const expected = state.problem.answer;
+      isCorrect = approxEqual(given.coeff, expected.coeff, 0.01) &&
+                  given.exp === expected.exp;
+      yourAnswerText = formatSN(given.coeff, given.exp);
+    } else {
+      const x = parseFloat(inputX.value);
+      if (isNaN(x)) {
+        feedbackEl.textContent = "Please enter a value for x.";
+        feedbackEl.className = "feedback-message feedback-wrong";
+        startTimer();
+        return;
+      }
+      const expected = state.problem.answer;
+      const tol = Math.abs(expected) < 1 ? 0.01 : 0.001 * Math.abs(expected) + 0.01;
+      isCorrect = approxEqual(x, expected, tol);
+      yourAnswerText = formatCoeff(x);
+    }
+
+    if (isCorrect) {
+      feedbackEl.textContent = "Correct!";
+      feedbackEl.className = "feedback-message feedback-correct";
+      playBeep("correct");
+      recordResult(true, yourAnswerText);
+      state.awaitingNext = true;
+      btnNext.disabled = false;
+      btnCheck.disabled = true;
+      btnShowSteps.disabled = false;
+    } else {
+      feedbackEl.textContent = "Not correct. You can try again or show the steps.";
+      feedbackEl.className = "feedback-message feedback-wrong";
+      playBeep("wrong");
+      recordResult(false, yourAnswerText);
+      state.awaitingNext = true;
+      btnNext.disabled = false;
+      btnCheck.disabled = true;
+      btnShowSteps.disabled = false;
+    }
+  }
+
+  // ---------- Worksheet generation ----------
+
+  function generateWorksheet() {
+    const mode = wsMode.value;
+    const diff = wsDiff.value;
+    const count = parseInt(wsCount.value, 10);
+    const rows = [];
+
+    for (let i = 0; i < count; i++) {
+      const prob = buildProblem(mode, diff);
+      const qHtml = (i + 1) + ". " + (prob.questionHtml || prob.questionText);
+      const aHtml = prob.kind === "sn"
+        ? formatSNHtml(prob.answer.coeff, prob.answer.exp)
+        : formatCoeff(prob.answer);
+      rows.push({ qHtml, aHtml });
+    }
+
+    worksheetOutput.innerHTML = rows.map((row, idx) => {
+      return "<div class='worksheet-row' data-idx='" + idx + "'>" +
+        "<div class='worksheet-q'>" + row.qHtml + "</div>" +
+        "<div class='worksheet-a' data-visible='false' style='display:none;'><strong>Answer:</strong> <code>" +
+        row.aHtml + "</code></div>" +
+        "<button class='small ws-toggle' data-idx='" + idx + "'>Show answer</button>" +
+        "</div>";
+    }).join("");
+
+    Array.from(worksheetOutput.querySelectorAll(".ws-toggle")).forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = btn.getAttribute("data-idx");
+        const rowEl = worksheetOutput.querySelector(".worksheet-row[data-idx='" + idx + "']");
+        const ansEl = rowEl.querySelector(".worksheet-a");
+        const visible = ansEl.getAttribute("data-visible") === "true";
+        ansEl.style.display = visible ? "none" : "block";
+        ansEl.setAttribute("data-visible", visible ? "false" : "true");
+        btn.textContent = visible ? "Show answer" : "Hide answer";
+      });
+    });
+  }
+
+  function worksheetRevealAll(show) {
+    Array.from(worksheetOutput.querySelectorAll(".worksheet-row")).forEach(rowEl => {
+      const ansEl = rowEl.querySelector(".worksheet-a");
+      const btn = rowEl.querySelector(".ws-toggle");
+      if (!ansEl || !btn) return;
+      ansEl.style.display = show ? "block" : "none";
+      ansEl.setAttribute("data-visible", show ? "true" : "false");
+      btn.textContent = show ? "Hide answer" : "Show answer";
+    });
+  }
+
+  // ---------- Dev tests ----------
+
+  function runDevTests() {
+    const tests = [];
+
+    (function() {
+      let ok = true;
+      for (let i = 0; i < 25; i++) {
+        const p = buildProblem("calculate", "easy");
+        const ans = p.answer;
+        if (!(ans.coeff >= 1 && ans.coeff < 10)) ok = false;
+        if (Math.abs(ans.exp) > 12) ok = false;
+      }
+      tests.push({ name: "Easy calculate problems have valid SN answers", pass: ok });
+    })();
+
+    (function() {
+      let ok = true;
+      ["medium","hard"].forEach(d => {
+        for (let i = 0; i < 25; i++) {
+          const p = buildProblem("calculate", d);
+          const e = Math.abs(p.answer.exp);
+          if (e > 12) ok = false;
+        }
+      });
+      tests.push({ name: "Medium/Hard calculate exponents within [-12,12]", pass: ok });
+    })();
+
+    (function() {
+      let ok = true;
+      for (let i = 0; i < 30; i++) {
+        const p = buildProblem("solveX", "random");
+        const x = p.answer;
+        if (!isFinite(x) || Math.abs(x) > 50) ok = false;
+      }
+      tests.push({ name: "Solve-for-x answers are finite and moderate", pass: ok });
+    })();
+
+    (function() {
+      const seen = {easy:false, medium:false, hard:false};
+      for (let i = 0; i < 60; i++) {
+        const p = buildProblem("calculate", "random");
+        seen[p.difficulty] = true;
+      }
+      tests.push({ name: "Random difficulty produces easy/medium/hard", pass: seen.easy && seen.medium && seen.hard });
+    })();
+
+    (function() {
+      let ok = true;
+      for (let i = 1; i <= 100; i++) {
+        const sn = normalizeSN(i * 0.37, randInt(-5,5));
+        if (!(sn.coeff >= 1 && sn.coeff < 10) && sn.coeff !== 0) ok = false;
+      }
+      tests.push({ name: "normalizeSN keeps coefficient in [1,10)", pass: ok });
+    })();
+
+    (function() {
+      const set = new Set();
+      for (let i = 0; i < 30; i++) {
+        const p = buildProblem("calculate", "easy");
+        set.add(p.questionText);
+      }
+      tests.push({ name: "Easy calculate problems show variety", pass: set.size >= 10 });
+    })();
+
+    tests.push({ name: "Timer off by default", pass: timerSelect.value === "off" });
+    tests.push({ name: "Sound on by default", pass: soundToggle.checked });
+    tests.push({ name: "High contrast off by default", pass: !hcToggle.checked });
+
+    (function() {
+      let ok = true;
+      try {
+        state.stats.incorrectItems = [
+          {question: "2 * 10^3", yourAnswer: "3 * 10^3", correctAnswer: "2 * 10^3"}
+        ];
+        renderSummaryList();
+      } catch (e) { ok = false; }
+      state.stats.incorrectItems = [];
+      tests.push({ name: "Summary list renders without error", pass: ok });
+    })();
+
+    devTestsEl.innerHTML = tests.map(t => {
+      return "<div class='dev-test'>" +
+        "<span class='name'>" + t.name + "</span>" +
+        "<span class='" + (t.pass ? "status-pass" : "status-fail") + "'>" +
+        (t.pass ? "PASS" : "FAIL") + "</span>" +
+        "</div>";
+    }).join("");
+  }
+
+  // ---------- Event listeners ----------
+
+  modeButtons.calculate.addEventListener("click", () => {
+    state.mode = "calculate";
+    updateModeUI();
+    showNewProblem();
+  });
+
+  modeButtons.solveX.addEventListener("click", () => {
+    state.mode = "solveX";
+    updateModeUI();
+    showNewProblem();
+  });
+
+  diffButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const d = btn.getAttribute("data-diff");
+      setDifficulty(d);
+      showNewProblem();
+    });
+  });
+
+  btnCheck.addEventListener("click", checkAnswer);
+  btnNext.addEventListener("click", showNewProblem);
+  btnClear.addEventListener("click", () => {
+    resetInputs();
+    feedbackEl.textContent = "";
+    feedbackEl.className = "feedback-message";
+    stepsEl.style.display = "none";
+    if (!state.awaitingNext && timerSelect.value !== "off") {
+      startTimer();
+    }
+    if (state.mode === "calculate") inputA.focus();
+    else inputX.focus();
+  });
+
+  btnShowSteps.addEventListener("click", () => {
+    if (!state.problem) return;
+    stepsEl.innerHTML = state.problem.stepsHtml;
+    stepsEl.style.display = "block";
+  });
+
+  timerSelect.addEventListener("change", () => {
+    if (state.awaitingNext) {
+      clearTimer();
+    } else {
+      startTimer();
+    }
+  });
+
+  soundToggle.addEventListener("change", () => {
+    audioEnabled = soundToggle.checked;
+  });
+
+  hcToggle.addEventListener("change", () => {
+    bodyEl.classList.toggle("high-contrast", hcToggle.checked);
+  });
+
+  summaryToggle.addEventListener("click", () => {
+    const visible = summaryList.style.display !== "none";
+    summaryList.style.display = visible ? "none" : "block";
+    summaryToggle.textContent = visible ? "Show incorrect questions" : "Hide incorrect questions";
+  });
+
+  btnGenerateWs.addEventListener("click", generateWorksheet);
+  btnWsShowAll.addEventListener("click", () => worksheetRevealAll(true));
+  btnWsHideAll.addEventListener("click", () => worksheetRevealAll(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (state.awaitingNext) {
+        showNewProblem();
+      } else {
+        checkAnswer();
+      }
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      btnClear.click();
+    }
+  });
+
+  // ---------- Init ----------
+
+  renderStats();
+  renderSummaryList();
+  updateModeUI();
+  setDifficulty("easy");
+  showNewProblem();
+
+  if (getQueryParam("dev") === "1") {
+    devPanel.style.display = "block";
+    runDevTests();
+  }
+})();
+</script>
+</body>
+</html>
